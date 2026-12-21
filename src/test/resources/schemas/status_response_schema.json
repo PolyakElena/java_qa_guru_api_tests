@@ -1,0 +1,498 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "total": {
+      "type": "integer"
+    },
+    "used": {
+      "type": "integer"
+    },
+    "queued": {
+      "type": "integer"
+    },
+    "pending": {
+      "type": "integer"
+    },
+    "warmReady": {
+      "type": "integer"
+    },
+    "warmTotal": {
+      "type": "integer"
+    },
+    "hotReady": {
+      "type": "integer"
+    },
+    "hotTotal": {
+      "type": "integer"
+    },
+    "warmSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "pool": {
+            "type": "string"
+          },
+          "reservedBy": {
+            "type": "null"
+          },
+          "sessionCount": {
+            "type": "integer"
+          },
+          "ageSec": {
+            "type": "integer"
+          },
+          "recycling": {
+            "type": "boolean"
+          },
+          "recyclePending": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "browser",
+          "protocol",
+          "pool",
+          "reservedBy",
+          "sessionCount",
+          "ageSec",
+          "recycling",
+          "recyclePending"
+        ]
+      }
+    },
+    "hotSlots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "browser": {
+            "type": "string"
+          },
+          "protocol": {
+            "type": "string"
+          },
+          "pool": {
+            "type": "string"
+          },
+          "reservedBy": {
+            "type": "null"
+          },
+          "sessionCount": {
+            "type": "integer"
+          },
+          "ageSec": {
+            "type": "integer"
+          },
+          "recycling": {
+            "type": "boolean"
+          },
+          "recyclePending": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "browser",
+          "protocol",
+          "pool",
+          "reservedBy",
+          "sessionCount",
+          "ageSec",
+          "recycling",
+          "recyclePending"
+        ]
+      }
+    },
+    "poolRouting": {
+      "type": "object",
+      "properties": {
+        "warmServed": {
+          "type": "integer"
+        },
+        "coldServed": {
+          "type": "integer"
+        },
+        "warmFallbacks": {
+          "type": "integer"
+        },
+        "recent": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "session": {
+                "type": "string"
+              },
+              "pool": {
+                "type": "string"
+              },
+              "requested": {
+                "type": "string"
+              },
+              "at": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "session",
+              "pool",
+              "requested",
+              "at"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "warmServed",
+        "coldServed",
+        "warmFallbacks",
+        "recent"
+      ]
+    },
+    "browsers": {
+      "type": "object",
+      "properties": {
+        "android": {
+          "type": "object",
+          "properties": {
+            "10.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "11.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "12.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "13.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "14.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "15.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "16.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "5.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "10.0",
+            "11.0",
+            "12.0",
+            "13.0",
+            "14.0",
+            "15.0",
+            "16.0",
+            "5.1"
+          ]
+        },
+        "chrome": {
+          "type": "object",
+          "properties": {
+            "148.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "159.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "160.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "148.0",
+            "159.0",
+            "160.0"
+          ]
+        },
+        "firefox": {
+          "type": "object",
+          "properties": {
+            "161.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "161.0-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "162.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "162.0-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "161.0",
+            "161.0-min",
+            "162.0",
+            "162.0-min"
+          ]
+        },
+        "msedge": {
+          "type": "object",
+          "properties": {
+            "158.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "158.0-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "159.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "159.0-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "158.0",
+            "158.0-min",
+            "159.0",
+            "159.0-min"
+          ]
+        },
+        "playwright-chrome": {
+          "type": "object",
+          "properties": {
+            "1.64.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "1.64.1",
+            "1.66.0",
+            "1.66.1"
+          ]
+        },
+        "playwright-chromium": {
+          "type": "object",
+          "properties": {
+            "1.64.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.64.1-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1-min": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "1.64.1",
+            "1.64.1-min",
+            "1.66.0",
+            "1.66.0-min",
+            "1.66.1",
+            "1.66.1-min"
+          ]
+        },
+        "playwright-firefox": {
+          "type": "object",
+          "properties": {
+            "1.64.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "1.64.1",
+            "1.66.0",
+            "1.66.1"
+          ]
+        },
+        "playwright-msedge": {
+          "type": "object",
+          "properties": {
+            "1.64.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "1.64.1",
+            "1.66.0",
+            "1.66.1"
+          ]
+        },
+        "playwright-webkit": {
+          "type": "object",
+          "properties": {
+            "1.64.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.0": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "1.66.1": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "1.64.1",
+            "1.66.0",
+            "1.66.1"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "android",
+        "chrome",
+        "firefox",
+        "msedge",
+        "playwright-chrome",
+        "playwright-chromium",
+        "playwright-firefox",
+        "playwright-msedge",
+        "playwright-webkit"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "total",
+    "used",
+    "queued",
+    "pending",
+    "warmReady",
+    "warmTotal",
+    "hotReady",
+    "hotTotal",
+    "warmSlots",
+    "hotSlots",
+    "poolRouting",
+    "browsers"
+  ]
+}

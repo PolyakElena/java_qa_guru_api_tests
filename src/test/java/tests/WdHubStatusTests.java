@@ -8,6 +8,9 @@ import static org.hamcrest.Matchers.*;
 import static org.hamcrest.core.IsEqual.equalTo;
 
 public class WdHubStatusTests extends TestBase {
+    String HEADER_AUTHENTICATE = "Basic realm=\"Selenoid\"";
+    String HEADER_AUTHORIZATION_REQUIRED = "Authorization Required";
+
     @Test
     public void statusTest() {
         given().
@@ -38,7 +41,9 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .header("WWW-Authenticate", HEADER_AUTHENTICATE)
+                .body(containsString(HEADER_AUTHORIZATION_REQUIRED));
     }
 
     @Test
@@ -86,7 +91,9 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .header("WWW-Authenticate", HEADER_AUTHENTICATE)
+                .body(containsString(HEADER_AUTHORIZATION_REQUIRED));
     }
 
     @Test
@@ -97,7 +104,22 @@ public class WdHubStatusTests extends TestBase {
                 .get("/wd/hub/status")
                 .then()
                 .log().all()
-                .statusCode(401);
+                .statusCode(401)
+                .header("WWW-Authenticate", HEADER_AUTHENTICATE)
+                .body(containsString(HEADER_AUTHORIZATION_REQUIRED));
+    }
+
+    @Test
+    public void emptyPasswordTest() {
+        given().
+                auth().preemptive().basic("user1", "")
+                .when()
+                .get("/wd/hub/status")
+                .then()
+                .log().all()
+                .statusCode(401)
+                .header("WWW-Authenticate", HEADER_AUTHENTICATE)
+                .body(containsString(HEADER_AUTHORIZATION_REQUIRED));
     }
 
 }
